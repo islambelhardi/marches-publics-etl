@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_hhi_by_sector
+    description: |
+      Herfindahl-Hirschman Index per CPV section + year. HHI = SUM((share*100)^2)
+      where share is a supplier's fraction of total awarded value in the sector.
+      Classifies concentration as competitive / moderate / concentrated.
+    columns:
+      - name: notification_year
+        description: "Partition column — year of contract notification."
+        data_tests:
+          - not_null
+      - name: cpv_section_prefix
+        description: "First 2 digits of the CPV code (e.g. '72' = IT)."
+        data_tests:
+          - not_null
+      - name: hhi
+        description: "Herfindahl-Hirschman Index (0-10,000 scale)."
+        data_tests:
+          - not_null
+      - name: concentration_class
+        description: "competitive (<1500), moderate (1500-2500), concentrated (>2500)."
+        data_tests:
+          - accepted_values:
+              values: ['competitive', 'moderate', 'concentrated']
+      - name: sector_total_eur
+        description: "Total contract value (€) awarded in this sector/year."

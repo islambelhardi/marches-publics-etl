@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: mart_anomalies
+    description: |
+      Contracts flagged with one or more anomaly rules. Grain: one row per
+      flagged contract. The `anomaly_flags` column carries the names of all
+      triggered flags; the `is_*` boolean columns expose each rule individually.
+    columns:
+      - name: contract_id
+        description: "DECP contract identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: anomaly_flags
+        description: "Array of triggered flag names; empty array = no anomalies."
+        data_tests:
+          - not_null
+      - name: is_new_supplier
+        description: "Supplier was created within 90 days of contract notification."
+      - name: is_round_amount
+        description: "Amount is a multiple of 10 000 €."
+      - name: is_single_bid
+        description: "MAPA procedure with amount_eur > 90 000."
+      - name: is_ceased_supplier
+        description: "Supplier SIRENE status is_active = false."
+      - name: is_duration_outlier
+        description: "duration_months > 120 (over 10 years)."

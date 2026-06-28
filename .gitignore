@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.local
+
+# Data (landing, cache, warehouse)
+data/raw/
+data/cache/
+data/reference/*.parquet
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+
+# dbt
+dbt/dbt_packages/
+dbt/logs/
+dbt/target/
+dbt/user_yml/
+
+# Streamlit
+dashboard/.streamlit/secrets.toml
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

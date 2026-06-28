@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: geo
+    description: "Geographic reference data downloaded from geo.api.gouv.fr as Parquet."
+    schema: main
+    tables:
+      - name: communes
+        description: "All French communes (~35,000 rows) keyed by INSEE code."
+        meta:
+          external_location: "{{ env_var('GEO_COMMUNES_PATH', '../data/reference/communes.parquet') }}"
+        columns:
+          - name: code
+            description: "INSEE commune code (5 chars)."
+            data_tests: [unique, not_null]
+      - name: departements
+        description: "All French départements (~101 rows)."
+        meta:
+          external_location: "{{ env_var('GEO_DEPARTEMENTS_PATH', '../data/reference/departements.parquet') }}"
+        columns:
+          - name: code
+            data_tests: [unique, not_null]
+      - name: regions
+        description: "All French régions (~18 rows)."
+        meta:
+          external_location: "{{ env_var('GEO_REGIONS_PATH', '../data/reference/regions.parquet') }}"
+        columns:
+          - name: code
+            data_tests: [unique, not_null]

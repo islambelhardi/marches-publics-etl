@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw landing zone populated by `pipeline.flows.full_load`."
+    schema: raw
+    tables:
+      - name: contracts
+        description: "DECP contracts after schema reconciliation + per-record validation."
+        columns:
+          - name: contract_id
+            description: "DECP contract identifier (text)."
+            data_tests:
+              - not_null
+              - unique
+          - name: acheteur_id
+            description: "Buyer SIRET (14 digits)."
+          - name: primary_supplier_siret
+            description: "First titulaire SIRET (may be null)."
+          - name: primary_supplier_valid
+            description: "True if the primary supplier SIRET passes Luhn mod-10."
+          - name: cpv_code
+            description: "Normalized 8-digit CPV (hyphen stripped, 9-char codes truncated)."
+          - name: date_notification
+            description: "Contract notification date; falls back to publication date when null."
+          - name: source
+            description: "DECP publisher identifier (e.g. 'megalis', 'data.gouv.fr_pes')."

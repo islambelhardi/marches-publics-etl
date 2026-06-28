@@ -1,0 +1,3 @@
+# dbt_utils removed due to Python 3.14 incompatibility with mashumaro.
+# Singular SQL tests in dbt/tests/ are used instead.
+packages: []

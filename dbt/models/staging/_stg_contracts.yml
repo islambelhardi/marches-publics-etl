@@ -1,0 +1,87 @@
+version: 2
+
+models:
+  - name: stg_contracts
+    description: "Cleansed + renamed DECP contracts. One row per contract."
+    columns:
+      - name: contract_id
+        description: "DECP contract identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: amount_eur
+        description: "Contract amount in euros (after cents detection)."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn  # 57 records have null amount (concessions + edge cases)
+      - name: supplier_siret
+        description: "Primary supplier SIRET. May be null if no titulaires."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: buyer_siret
+        description: "Buyer SIRET. May be null for concession contracts."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn  # 57 records have null buyer_siret
+      - name: procedure_raw
+        description: "Procedure as plain French text."
+        data_tests:
+          - accepted_values:
+              config:
+                severity: warn  # Some records have unexpected procedure strings
+              values:
+                - "Appel d''offres ouvert"
+                - "Procédure adaptée"
+                - "Marché sans publicité"
+                - "Procédure avec négociation"
+                - "Dialogue compétitif"
+      - name: cpv_code
+        description: "Normalized 8-digit CPV (null when unparseable)."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: notification_date
+        description: "Notification date with publication fallback applied."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn  # 148 records have null even after fallback
+      - name: notification_year
+        description: "Year extracted from notification_date."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: publisher
+        description: "DECP publisher source identifier."
+
+  - name: stg_suppliers
+    description: "Distinct titulaires with optional SIRENE enrichment."
+    columns:
+      - name: siret
+        description: "14-digit SIRET."
+        data_tests:
+          - unique
+          - not_null
+      - name: legal_name
+        description: "Company legal name; falls back to 'Inconnu (SIRET)' when SIRENE is unavailable."
+        data_tests:
+          - not_null
+
+  - name: stg_buyers
+    description: "Distinct buyers (acheteur.id) with optional SIRENE enrichment."
+    columns:
+      - name: buyer_siret
+        description: "14-digit SIRET."
+        data_tests:
+          - unique
+          - not_null
+      - name: buyer_name
+        description: "Buyer name; falls back to 'Inconnu (SIRET)' when SIRENE is unavailable."
+        data_tests:
+          - not_null

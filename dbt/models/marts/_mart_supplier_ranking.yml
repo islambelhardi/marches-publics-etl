@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: mart_supplier_ranking
+    description: |
+      Supplier ranking aggregated per (year, supplier_siret). Ranks suppliers
+      within each year by total awarded value; provides count of distinct
+      buyers and CPV sections as diversity signals.
+    columns:
+      - name: notification_year
+        description: "Partition column — year of contract notification."
+        data_tests:
+          - not_null
+      - name: supplier_siret
+        description: "14-digit supplier SIRET."
+        data_tests:
+          - not_null
+      - name: total_amount_eur
+        description: "Sum of contract amounts (€) for this supplier/year."
+        data_tests:
+          - not_null
+      - name: amount_rank
+        description: "Dense rank by total_amount_eur within the year (1 = top)."
+        data_tests:
+          - not_null
+      - name: year_share
+        description: "Supplier's fraction of total value awarded in the year."
+      - name: contract_count
+        description: "Number of contracts awarded to this supplier in the year."

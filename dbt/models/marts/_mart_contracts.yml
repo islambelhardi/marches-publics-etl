@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: mart_contracts
+    description: |
+      Joined mart: stg_contracts enriched with buyer, supplier, CPV section,
+      and NAF section labels. Adds days_to_award (notification -> publication).
+      Grain: one row per contract.
+    columns:
+      - name: contract_id
+        description: "DECP contract identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: amount_eur
+        description: "Contract value in euros (post-normalization)."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: cpv_section_prefix
+        description: "First 2 digits of the 8-digit CPV code (e.g. '72')."
+      - name: supplier_region_code
+        description: "Supplier région code (from SIRENE)."
+      - name: buyer_region_code
+        description: "Buyer région code (from SIRENE)."
+      - name: days_to_award
+        description: "Days between notification_date and publication_date."
+      - name: notification_year
+        description: "Year extracted from notification_date; used for partitioning."
+        data_tests:
+          - not_null:
+              config:
+                severity: warn

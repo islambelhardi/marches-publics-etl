@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw landing zone."
+    schema: raw
+    tables:
+      - name: sirene_responses
+        description: |
+          SIRENE company lookups, one row per SIRET. Populated from the SQLite
+          cache at `data/cache/sirene.db` by the full_load flow. May be empty
+          if no INSEE token is configured.
+        columns:
+          - name: siret
+            description: "14-digit SIRET (primary key)."
+            data_tests:
+              - not_null
+              - unique
+          - name: status
+            description: "Lookup status: 'ok' | 'not_found' | 'invalid' | 'error'."
+          - name: legal_name
+            description: "Company denomination (denominationUniteLegale)."
+          - name: naf_code
+            description: "NAF/APE code (activitePrincipaleUniteLegale)."
+          - name: is_active
+            description: "True if etatAdministratifUniteLegale = 'A'."
+          - name: creation_date
+            description: "Company creation date."
